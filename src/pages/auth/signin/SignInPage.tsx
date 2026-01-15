@@ -2,8 +2,20 @@ import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@radix-ui/react-label"
+import { useNavigate } from "react-router-dom"
+import { toast } from "sonner"
 
-function LoginPage() {
+function SignInPage() {
+    const navigate = useNavigate();
+
+    const handleToLogin = () => {
+        navigate('/chat')
+        toast.success('Sign In successful.')
+    }
+
+    const handleToRegister = () => {
+        navigate('/register')
+    }
     return (
         <div className='flex h-full w-full items-center justify-center'>
             <Card className="w-full max-w-sm">
@@ -13,7 +25,7 @@ function LoginPage() {
                         Enter your email below to login to your account
                     </CardDescription>
                     <CardAction>
-                        <Button variant="link">Sign Up</Button>
+                        <Button onClick={handleToRegister} variant="link">Sign Up</Button>
                     </CardAction>
                 </CardHeader>
                 <CardContent>
@@ -44,8 +56,8 @@ function LoginPage() {
                     </form>
                 </CardContent>
                 <CardFooter className="flex-col gap-2">
-                    <Button type="submit" className="w-full">
-                        Login
+                    <Button onClick={handleToLogin} type="submit" className="w-full">
+                        Sign In
                     </Button>
                     <Button variant="outline" className="w-full">
                         Login with Google
@@ -56,4 +68,4 @@ function LoginPage() {
     )
 }
 
-export default LoginPage
+export default SignInPage
