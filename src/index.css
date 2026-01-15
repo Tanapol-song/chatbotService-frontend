@@ -113,6 +113,15 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@keyframes thinking {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.animate-thinking {
+  animation: thinking 1.2s ease-in-out infinite;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -5,12 +5,12 @@ import { Label } from "@radix-ui/react-label"
 import { useNavigate } from "react-router-dom"
 import { toast } from "sonner"
 
-function LoginPage() {
+function SignInPage() {
     const navigate = useNavigate();
 
     const handleToLogin = () => {
         navigate('/chat')
-        toast.success('login successful.')
+        toast.success('Sign In successful.')
     }
 
     const handleToRegister = () => {
@@ -57,7 +57,7 @@ function LoginPage() {
                 </CardContent>
                 <CardFooter className="flex-col gap-2">
                     <Button onClick={handleToLogin} type="submit" className="w-full">
-                        Login
+                        Sign In
                     </Button>
                     <Button variant="outline" className="w-full">
                         Login with Google
@@ -68,4 +68,4 @@ function LoginPage() {
     )
 }
 
-export default LoginPage
+export default SignInPage
